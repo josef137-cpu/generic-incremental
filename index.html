@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<HTML>
+
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <title>Generic Incremental Game</title>
+    <style>
+      body {
+        font-family: Rubik;
+      }
+
+      button {
+        border-style: solid;
+        border-radius: 5px;
+        border-color: rgb(161, 161, 161);
+        font-family: Rubik;
+      }
+
+#score {
+  font-size: 20px;
+}
+#cps1 {
+  font-size: 12px;
+  color: grey;
+}
+
+.title1 {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+
+.mainClick {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 10px;
+  color: rgb(131, 60, 60);
+  background-color: rgb(236, 79, 79);
+  border-color: rgb(183, 80, 80);
+  transition: all, 0.2s;
+}
+
+.mainClick:hover {
+  padding: 13px;
+  color: rgb(218, 64, 64);
+  background-color: rgb(255, 112, 112);
+  border-color: rgb(237, 101, 101);
+  font-weight: bold;
+}
+
+.mainClick:active {
+  padding: 12px;
+  color: rgb(182, 66, 66);
+  background-color: rgb(255, 112, 112);
+  border-color: rgb(237, 101, 101);
+}
+
+.version {
+  color: lightgrey;
+  font-weight: bold;
+}
+
+.building {
+  padding: 9px;
+  width: 300px;
+  text-align: left;
+  color: rgb(108, 108, 108);
+  font-weight: bold;
+  transition: all, 0.3s;
+}
+
+.amount {
+  font-weight: bold;
+  font-size: 40px;
+  float: right;
+  color: grey;
+  transition: all, 0.3s;
+}
+
+.buildMain {
+  background-color: lightgrey;
+  border-style: solid;
+  border-radius: 6px;
+  border-width: 4px;
+  border-color: rgb(197, 197, 197);
+  padding: 5px;
+  padding-right: 20px;
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  height: 400px;
+}
+
+.buildTxt {
+  font-weight: bold;
+  font-size: 30px;
+  color: gray;
+  margin-left: 5px;
+}
+
+.building:hover {
+padding: 13px;
+background-color: white;
+.amount {
+  color: gainsboro;
+}
+color: darkgray;
+}
+
+.building:active {
+  padding: 11px;
+background-color: gray;
+.amount {
+  color: gainsboro;
+}
+color: rgb(217, 217, 217);
+}
+
+#byLiam {
+  color: grey;
+  font-size: 25px;
+}
+
+#cpc1 {
+  color: darkgrey;
+  font-size: 16px;
+}
+
+.save {
+padding: 6px;
+font-weight: bold;
+color: rgb(43, 108, 44);
+background-color: rgb(85, 196, 107);
+border-color: rgb(14, 122, 16);
+transition: all, 0.3s;
+}
+
+.save:hover {
+  background-color: rgb(5, 51, 5);
+  color: rgb(135, 235, 163);
+  border-color: rgb(72, 225, 146);
+}
+
+.save:active {
+  background-color: rgb(10, 122, 10);
+  color: rgb(199, 253, 215);
+  border-color: rgb(26, 123, 73);
+}
+
+.reset {
+padding: 6px;
+font-weight: bold;
+color: rgb(108, 43, 43);
+background-color: rgb(196, 85, 85);
+border-color: rgb(122, 14, 14);
+transition: all, 0.3s;
+}
+
+.reset:hover {
+  background-color: rgb(51, 5, 5);
+  color: rgb(235, 135, 135);
+  border-color: rgb(225, 72, 72);
+}
+
+.reset:active {
+  background-color: rgb(34, 0, 0);
+  color: rgb(224, 192, 192);
+  border-color: rgb(117, 13, 13);
+}
+    </style>
+  </head>
+
+  <body>
+    <p class="title1"> Generic Incremental Game
+      <br>
+      <span id="byLiam">Made by Josef.</span>
+    </p>
+    <p class="version">Version 0.1</p>
+  
+    <p>Score: <span id="score">0</span>
+    <br>
+    <span id="cps1">CPS: <span id="cps2">0</span></span>
+    <br>
+    <span id="cpc1">Click Power: <span id="cpc2">1</span></span>
+    </p>
+    
+<button onclick="increment(cPow)" class="mainClick"> Click Me! </button>
+
+
+<button class="mainClick" onclick="cPowMult()">Upgrade for x2 Click Power - Cost: <span id="x2Cost">100</span></button>
+<br>
+<br>
+ <div class="buildMain">
+  <p class="buildTxt">Buildings</p>
+<button onclick="buyCursor()" class="building">
+  AutoCursor - Cost:
+  <span id="cost">25</span><span id="cursors" class="amount">0</span></button>
+<br>
+<button onclick="buyRobot()" class="building"> Robot - Cost: <span id="roboCost">200</span><span id="robots" class="amount">0</span></button>
+<br>
+<button onclick="buyFRobot()" class="building"> Fast Robot - Cost: <span id="fRoboCost">5000</span><span id="fRobots" class="amount">0</span></button>
+ </div>
+<br>
+<button onclick="saveGame()" class="save"> SAVE GAME </button>
+<button onclick="resetConfirm()" class="reset"> HARD RESET </button>
+<script>
+
+  console.log('welcome to generic incremental')
+  function subName () {
+document.getElementById
+  }
+  let cPow = 1;
+  let cps = 0;
+  var score = 0;
+  var roboCost = 200;
+  var robotsAmount = 0;
+  var cursorCost = 25;
+  var cursorAmount = 0;
+  var fRobotCost = 5000;
+  var fRobotAmount = 0;
+  var cpc = 1;
+  var cpcCost = 100;
+
+  function buyCursor () {
+if (score >= cursorCost) {
+  score = score - cursorCost;
+  cursorAmount = cursorAmount + 1;
+  cursorCost = Math.round(cursorCost * 1.1);
+  updateCPS();
+
+  document.getElementById("cost").innerHTML = cursorCost;
+  document.getElementById("cursors").innerHTML = cursorAmount;
+  document.getElementById("score").innerHTML = score;
+  
+}
+  }
+
+   function buyRobot() {
+if (score >= roboCost) {
+  score = score - roboCost;
+  robotsAmount = robotsAmount + 1;
+  roboCost = Math.round(roboCost * 1.1);
+  updateCPS();
+
+  document.getElementById("roboCost").innerHTML = roboCost;
+  document.getElementById("robots").innerHTML = robotsAmount;
+  document.getElementById("score").innerHTML = score;
+}
+  }
+
+  function buyFRobot() {
+if (score >= fRobotCost) {
+  score = score - fRobotCost;
+  fRobotAmount = fRobotAmount + 1;
+  fRobotCost = Math.round(fRobotCost * 1.1);
+  updateCPS();
+
+  document.getElementById("fRoboCost").innerHTML = fRobotCost;
+  document.getElementById("fRobots").innerHTML = fRobotAmount;
+  document.getElementById("score").innerHTML = score;
+}
+  }
+
+  function updateCPS () {
+  cps = cursorAmount + robotsAmount * 10 + fRobotAmount * 80;
+  document.getElementById("cps2").innerHTML = cps;
+}
+
+  function increment(cPow) {
+  score = score + cPow;
+  document.getElementById("score").innerHTML = score;
+  }
+   
+function loadGame() {
+  var savedGame = JSON.parse(localStorage.getItem("gameSave"));
+  if (typeof savedGame.score !== "undefined") {
+    score = savedGame.score;
+  }
+  if (typeof savedGame.cPow !== "undefined") {
+    cPow = savedGame.cPow;
+  }
+  if (typeof savedGame.cursorCost !== "undefined") {
+    cursorCost = savedGame.cursorCost;
+  }
+  if (typeof savedGame.cursorAmount !== "undefined") {
+    cursorAmount = savedGame.cursorAmount;
+  }
+  if (typeof savedGame.roboCost !== "undefined") {
+    roboCost = savedGame.roboCost;
+  }
+  if (typeof savedGame.robotsAmount !== "undefined") {
+    robotsAmount = savedGame.robotsAmount;
+  }
+  if (typeof savedGame.cps !== "undefined") {
+    cps = savedGame.cps;
+    
+  }
+  if (typeof fRobotAmount.cps !== "undefined") {
+    fRobotAmount = savedGame.fRobotAmount;
+  }
+  if (typeof fRobotCost.cps !== "undefined") {
+    fRobotCost = savedGame.fRobotCost;
+  }
+  if (typeof savedGame.cpcCost !== "undefined") {
+    cpcCost = savedGame.cpcCost;
+  }
+}
+
+
+function saveGame () {
+  var gameSave = {
+score: score,
+cPow: cPow,
+cursorCost: cursorCost,
+cursorAmount: cursorAmount,
+roboCost: roboCost,
+robotsAmount: robotsAmount,
+cps: cps,
+cpcCost: cpcCost,
+  };
+  const saveBank = localStorage.setItem("gameSave", JSON.stringify(gameSave));
+
+}
+
+window.onload = function() {
+  loadGame();
+  updateCPS();
+  document.getElementById("cost").innerHTML = cursorCost;
+  document.getElementById("cursors").innerHTML = cursorAmount;
+  document.getElementById("score").innerHTML = score;
+  document.getElementById("roboCost").innerHTML = roboCost;
+  document.getElementById("robots").innerHTML = robotsAmount;
+  document.getElementById("fRoboCost").innerHTML = fRobotCost;
+  document.getElementById("fRobots").innerHTML = fRobotAmount;
+  document.getElementById("cpc2").innerHTML = cPow;
+  document.getElementById("x2Cost").innerHTML = cpcCost;
+}
+
+setInterval(function() {
+saveGame();
+}, 30000)
+
+  setInterval(function() {
+  score = score + cursorAmount;
+  score = score + robotsAmount * 10;
+  document.getElementById("score").innerHTML = score;
+  }, 1000)
+
+document.addEventListener("keydown", function(event) {
+  if (event.ctrlKey && event.which == 83) {
+    event.preventDefault ();
+    saveGame();
+  }
+}, false)
+
+
+
+function resetConfirm() {
+if (confirm("Are you sure you want to REALLY reset all of your progress?")) {
+  var gameSave = {};
+  localStorage.setItem("gameSave", JSON.stringify(gameSave));
+  location.reload();
+}
+}
+
+
+function cPowMult() {
+  if (score >= cpcCost) {
+  score = score - cpcCost;
+  cPow = cPow * 2;
+  cpcCost = cpcCost * 4;
+  document.getElementById("cpc2").innerHTML = cPow;
+  document.getElementById("x2Cost").innerHTML = cpcCost;
+  } else {
+    alert('NOT ENOUGH MONEY');
+  }
+}
+</script>
+  </body>
+</HTML>
